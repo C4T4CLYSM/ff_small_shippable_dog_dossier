@@ -94,9 +94,9 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/40 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 text-center">
           <h1 className="font-heading text-[clamp(2.6rem,7vw,4.5rem)] font-black uppercase leading-[1.05] tracking-tight text-cream">
-            Care that
+            Every dog
             <br />
-            updates
+            deserves a dossier
           </h1>
           <p className="mx-auto mt-5 max-w-[560px] font-sub text-[1.1rem] italic text-cream/80">
             Create a shareable profile with your dog&apos;s health information, emergency contacts, routines, and more. One link for every caregiver.
