@@ -144,7 +144,7 @@ export default function SignupPage() {
             </p>
             <ul className="flex flex-col gap-5">
               {[
-                "Health records, medications, and allergies in one place",
+                "Health info, medications, and allergies in one place",
                 "Custom share links for walkers, vets, and boarding",
                 "Your dog's info is always current — update once, share forever",
               ].map((item, i) => (

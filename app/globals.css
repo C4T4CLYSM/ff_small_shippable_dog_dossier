@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* QR card printing: hide the page, print only the card */
+@media print {
+  body.qr-printing > *:not(#qr-modal) {
+    display: none !important;
+  }
+}

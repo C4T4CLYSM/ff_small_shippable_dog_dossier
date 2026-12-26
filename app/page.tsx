@@ -2,13 +2,25 @@ import Image from "next/image";
 import WaitlistForm from "./components/WaitlistForm";
 import SiteHeader from "./components/SiteHeader";
 
-const pricingRows = [
-  { feature: "Access Cost", founder: "$29 (One-time)", launch: "$59 (One-time)" },
-  { feature: "Your Savings", founder: "Save $30 — 51% OFF", launch: "Full Price" },
-  { feature: "Dogs Included", founder: "✅ Unlimited", launch: "✅ Unlimited" },
-  { feature: "Profile Badge", founder: '✅ Exclusive "Founder" Badge', launch: "❌ Standard Profile" },
-  { feature: "Feature Voting", founder: "✅ Priority Access", launch: "Standard Access" },
-  { feature: "Support", founder: "🚀 Direct Founder Access", launch: "Standard Support" },
+// Prices shown on the site must match what Stripe actually charges
+const FOUNDER_PRICE = "$29";
+const FOUNDER_TERM = "one-time";
+const PUBLIC_PRICE = "$10.99";
+const PUBLIC_TERM = "/month";
+
+const everyoneGets = [
+  "Unlimited dogs",
+  "Shareable links: you choose what each one shows",
+  "QR codes for tags, crates and vet visits",
+  "Photo gallery for each dog",
+  "Update once, every link stays current",
+];
+
+const foundersAlsoGet = [
+  "Lifetime access: pay once, never again",
+  'Exclusive "Founder" badge',
+  "Vote on new features and try them first",
+  "Direct line to the founder",
 ];
 
 const STRIPE_LINK = "https://buy.stripe.com/5kQ3cu1xZcu78CLfF6cjS01";
@@ -123,13 +135,13 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
             <Card title="Complete Profile" icon={<IconClipboard />}>
-              Health records, medications, emergency contacts, feeding schedule, behavioral notes — all in one place.
+              Health info, medications, emergency contacts, feeding schedule, behavioral notes — all in one place.
             </Card>
             <Card title="Shareable Link" icon={<IconLink />}>
               Send your dog&apos;s profile to anyone with one link. Update it anytime and the link stays the same.
             </Card>
             <Card title="QR Code" icon={<IconQR />}>
-              Print it on a tag, stick it on a crate, or hand it to your vet. Instant access, no app required.
+              Download a QR code for any link. Put it on a tag, stick it on a crate, or hand it to your vet. Anyone can scan it, no app required.
             </Card>
           </div>
         </div>
@@ -146,7 +158,7 @@ export default function Home() {
               Get the info you need before the first walk. Emergency contacts, vet info, and behavioral notes — all pre-loaded.
             </Card>
             <Card title="Vets & Boarding" icon={<IconMedical />} dark>
-              Intake in seconds. Scan the QR code and you have the full picture — vaccines, medications, allergies, and more.
+              Intake in seconds. Scan the QR code and you have the full picture: medications, allergies, vet details and emergency contacts.
             </Card>
             <Card title="Dog Owners & Trainers" icon={<IconHome />} dark>
               Your dog&apos;s profile lives at one URL. Update it once and everyone who has the link — sitters, vets, or trainers — sees the latest version.
@@ -162,7 +174,7 @@ export default function Home() {
             Ready to build your dog&apos;s dossier?
           </h2>
           <p className="mx-auto mb-8 max-w-[480px] font-sub text-[1.05rem] italic text-slate">
-            Join our founding members and secure lifetime access. Help us build the safest way to care for dogs.
+            Join as a founding member: pay once, keep access for life, and help shape a better way to care for dogs.
           </p>
           <a
             href={STRIPE_LINK}
@@ -173,64 +185,51 @@ export default function Home() {
             Join as Founder — $29
           </a>
 
-          {/* Mobile: stacked cards */}
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:hidden">
-            <div className="overflow-hidden rounded-2xl border-t-4 border-orange bg-navy">
-              <div className="bg-orange px-5 py-3.5 text-left font-heading font-bold text-cream">
-                🏆 Founding Member
-              </div>
-              {pricingRows.map((row, i) => (
-                <div key={row.feature} className={`flex justify-between px-5 py-3.5 ${i !== pricingRows.length - 1 ? "border-b border-cream/10" : ""}`}>
-                  <span className="text-[0.85rem] text-cream/60">{row.feature}</span>
-                  <span className="text-right text-[0.85rem] font-bold text-cream">{row.founder}</span>
-                </div>
-              ))}
+          <div className="mx-auto mt-14 grid max-w-[880px] grid-cols-1 gap-6 text-left md:grid-cols-2">
+            {/* Founder */}
+            <div className="relative flex flex-col rounded-2xl bg-navy p-8 shadow-[0_12px_32px_rgba(30,41,59,0.25)] sm:p-10">
+              <span className="absolute right-6 top-6 rounded-full bg-orange px-3 py-1 font-heading text-[0.7rem] font-bold uppercase tracking-[0.12em] text-cream">
+                Limited
+              </span>
+              <h3 className="font-heading text-[1.7rem] font-extrabold leading-tight text-cream">Founding Member</h3>
+              <p className="mt-1 font-sub text-[0.95rem] italic text-cream/70">For early supporters</p>
+              <p className="mt-6 font-heading text-cream">
+                <span className="text-[2.8rem] font-black leading-none">{FOUNDER_PRICE}</span>
+                <span className="ml-2 text-[1rem] text-cream/70">{FOUNDER_TERM}</span>
+              </p>
+              <p className="mt-6 font-heading text-[0.75rem] font-bold uppercase tracking-[0.14em] text-cream/70">All features, plus</p>
+              <ul className="mb-8 mt-3 flex flex-1 flex-col gap-3">
+                {foundersAlsoGet.map(item => <Check key={item} dark>{item}</Check>)}
+              </ul>
+              <a
+                href={STRIPE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-full bg-orange px-6 py-3.5 text-center font-heading font-bold text-cream transition hover:bg-orange-dark"
+              >
+                Join as Founder
+              </a>
             </div>
-            <div className="overflow-hidden rounded-2xl bg-navy">
-              <div className="bg-slate px-5 py-3.5 text-left font-heading font-bold text-cream">
-                🚀 Public Launch
-              </div>
-              {pricingRows.map((row, i) => (
-                <div key={row.feature} className={`flex justify-between px-5 py-3.5 ${i !== pricingRows.length - 1 ? "border-b border-cream/10" : ""}`}>
-                  <span className="text-[0.85rem] text-cream/60">{row.feature}</span>
-                  <span className="text-right text-[0.85rem] text-cream">{row.launch}</span>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Desktop: full table */}
-          <div className="mt-14 hidden overflow-x-auto sm:block">
-            <table className="w-full overflow-hidden rounded-2xl border-collapse bg-navy text-[0.95rem]">
-              <thead>
-                <tr>
-                  <th className="border-b border-cream/10 bg-slate px-5 py-3.5 text-left font-heading font-bold text-cream">
-                    Feature
-                  </th>
-                  <th className="border-b border-cream/10 bg-orange px-5 py-3.5 text-left font-heading font-bold text-cream">
-                    🏆 Founding Member
-                  </th>
-                  <th className="border-b border-cream/10 bg-slate px-5 py-3.5 text-left font-heading font-bold text-cream">
-                    🚀 Public Launch
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {pricingRows.map((row, i) => (
-                  <tr key={row.feature}>
-                    <td className={`px-5 py-3.5 text-left text-cream ${i !== pricingRows.length - 1 ? "border-b border-cream/10" : ""}`}>
-                      {row.feature}
-                    </td>
-                    <td className={`bg-orange/15 px-5 py-3.5 text-left font-bold text-cream ${i !== pricingRows.length - 1 ? "border-b border-cream/10" : ""}`}>
-                      {row.founder}
-                    </td>
-                    <td className={`px-5 py-3.5 text-left text-cream ${i !== pricingRows.length - 1 ? "border-b border-cream/10" : ""}`}>
-                      {row.launch}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {/* Public launch */}
+            <div className="flex flex-col rounded-2xl border border-navy/10 bg-[#F5EDD3] p-8 sm:p-10">
+              <h3 className="font-heading text-[1.7rem] font-extrabold leading-tight text-navy">Public Launch</h3>
+              <p className="mt-1 font-sub text-[0.95rem] italic text-slate">Planned price after launch</p>
+              <p className="mt-6 font-heading text-navy">
+                <span className="text-[2.8rem] font-black leading-none">{PUBLIC_PRICE}</span>
+                <span className="ml-2 text-[1rem] text-slate">{PUBLIC_TERM}</span>
+              </p>
+              <p className="mt-6 font-heading text-[0.75rem] font-bold uppercase tracking-[0.14em] text-slate">Everyone gets</p>
+              <ul className="mb-8 mt-3 flex flex-1 flex-col gap-3">
+                {everyoneGets.map(item => <Check key={item}>{item}</Check>)}
+              </ul>
+              <a
+                href="#signup"
+                className="block rounded-full bg-navy px-6 py-3.5 text-center font-heading font-bold text-cream transition hover:bg-navy/90"
+              >
+                Join the waitlist
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -293,5 +292,21 @@ function Card({ title, icon, children, dark = false }: { title: string; icon: Re
       <h3 className="mb-2.5 font-heading text-[1.15rem] font-bold text-cream">{title}</h3>
       <p className="text-[0.95rem] leading-[1.7] text-cream/80">{children}</p>
     </div>
+  );
+}
+
+function Check({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span
+        aria-hidden="true"
+        className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${dark ? "bg-cream text-navy" : "bg-navy text-cream"}`}
+      >
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </span>
+      <span className={`text-[0.95rem] leading-snug ${dark ? "text-cream" : "text-navy"}`}>{children}</span>
+    </li>
   );
 }

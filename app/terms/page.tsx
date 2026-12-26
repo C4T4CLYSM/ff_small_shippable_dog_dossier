@@ -22,7 +22,7 @@ export default function TermsPage() {
 
       <main className="mx-auto max-w-[720px] px-6 py-16">
         <h1 className="mb-2 font-heading text-[2rem] font-extrabold tracking-tight text-navy">Terms of Use</h1>
-        <p className="mb-10 font-sub text-[0.9rem] italic text-slate">Last updated: July 28, 2026</p>
+        <p className="mb-10 font-sub text-[0.9rem] italic text-slate">Last updated: December 25, 2026</p>
 
         <Section title="Acceptance">
           <p>By creating an account or using Dog Dossier, you agree to these terms. If you do not agree, do not use the service.</p>
@@ -46,7 +46,7 @@ export default function TermsPage() {
         </Section>
 
         <Section title="Payment">
-          <p>Access to Dog Dossier requires a one-time payment. Founder pricing is $29 and grants lifetime access. After the public launch, the price increases to $59. Payments are processed by Stripe. We do not offer refunds unless required by applicable law.</p>
+          <p>Founding members pay a one-time fee of $29, which grants lifetime access. After the public launch, new members will pay a monthly subscription (currently planned at $10.99 per month). Founding members who paid the one-time fee keep lifetime access and will never be charged a subscription. Payments are processed by Stripe. We do not offer refunds unless required by applicable law.</p>
         </Section>
 
         <Section title="Your content">

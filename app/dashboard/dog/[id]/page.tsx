@@ -5,6 +5,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import PhotoGallery from "@/app/components/PhotoGallery";
 import StickyColumn from "@/app/components/StickyColumn";
 import ProfileChecklist from "@/app/components/ProfileChecklist";
+import QrCodeModal from "@/app/components/QrCodeModal";
 import { profileChecks } from "@/lib/profileChecks";
 import { photoUrl } from "@/lib/dogPhotos";
 import Image from "next/image";
@@ -24,6 +25,7 @@ export default function DogProfilePage() {
   const [newLinkLabel, setNewLinkLabel] = useState("");
   const [creatingLink, setCreatingLink] = useState(false);
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
+  const [qrLink, setQrLink] = useState<DogShareLink | null>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmName, setDeleteConfirmName] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -255,7 +257,7 @@ export default function DogProfilePage() {
           )}
 
           {shareLinks.map(link => (
-            <div key={link.id} className="mb-4 flex items-center justify-between rounded-xl bg-slate/30 px-5 py-4">
+            <div key={link.id} className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate/30 px-5 py-4">
               <div>
                 <p className="font-heading text-[0.95rem] font-bold text-cream">{link.label}</p>
                 <p className="mt-0.5 text-[0.8rem] text-cream/40">
@@ -267,6 +269,10 @@ export default function DogProfilePage() {
                 <button onClick={() => copyLink(link.token)}
                   className="rounded-lg bg-orange px-4 py-2 font-heading text-[0.85rem] font-bold text-cream transition hover:bg-orange-dark">
                   {copiedToken === link.token ? "Copied!" : "Copy Link"}
+                </button>
+                <button onClick={() => setQrLink(link)}
+                  className="rounded-lg border border-cream/20 px-4 py-2 font-heading text-[0.85rem] font-bold text-cream transition hover:border-cream/50">
+                  QR Code
                 </button>
                 <button onClick={() => deleteShareLink(link.id)}
                   className="rounded-lg border border-cream/10 px-3 py-2 font-heading text-[0.85rem] text-cream/40 transition hover:border-red-400/40 hover:text-red-400">
@@ -350,6 +356,16 @@ export default function DogProfilePage() {
         </div>
       </main>
       <SiteFooter />
+      {qrLink && (
+        <QrCodeModal
+          // ?qr=1 marks scans so future scan alerts can tell them apart from shared links
+          url={`https://dogdossier.app/dog/${qrLink.token}?qr=1`}
+          dogName={dog.name}
+          label={qrLink.label}
+          photo={photos[0] ?? null}
+          onClose={() => setQrLink(null)}
+        />
+      )}
     </div>
   );
 }
