@@ -5,7 +5,7 @@ import SiteHeader from "./components/SiteHeader";
 // Prices shown on the site must match what Stripe actually charges
 const FOUNDER_PRICE = "$29";
 const FOUNDER_TERM = "one-time";
-const PUBLIC_PRICE = "$10.99";
+const PUBLIC_PRICE = "$11.99";
 const PUBLIC_TERM = "/month";
 
 const everyoneGets = [
@@ -104,13 +104,15 @@ export default function Home() {
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/40 to-transparent" />
-        <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 text-center">
+        <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6">
+          {/* Block sits in the center of the screen; text inside it lines up on the left */}
+          <div className="mx-auto w-fit max-w-full text-left">
           <h1 className="font-heading text-[clamp(2.6rem,7vw,4.5rem)] font-black uppercase leading-[1.05] tracking-tight text-cream">
             Every dog
             <br />
             deserves a dossier
           </h1>
-          <p className="mx-auto mt-5 max-w-[560px] font-sub text-[1.1rem] italic text-cream/80">
+          <p className="mt-5 max-w-[560px] font-sub text-[1.1rem] italic text-cream/80">
             Create a shareable profile with your dog&apos;s health information, emergency contacts, routines, and more. One link for every caregiver.
           </p>
           <a
@@ -121,6 +123,7 @@ export default function Home() {
           >
             Join as Founder — $29
           </a>
+          </div>
         </div>
       </section>
 

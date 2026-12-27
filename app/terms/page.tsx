@@ -46,7 +46,7 @@ export default function TermsPage() {
         </Section>
 
         <Section title="Payment">
-          <p>Founding members pay a one-time fee of $29, which grants lifetime access. After the public launch, new members will pay a monthly subscription (currently planned at $10.99 per month). Founding members who paid the one-time fee keep lifetime access and will never be charged a subscription. Payments are processed by Stripe. We do not offer refunds unless required by applicable law.</p>
+          <p>Founding members pay a one-time fee of $29, which grants lifetime access. After the public launch, new members will pay a monthly subscription (currently planned at $11.99 per month). Founding members who paid the one-time fee keep lifetime access and will never be charged a subscription. Payments are processed by Stripe. We do not offer refunds unless required by applicable law.</p>
         </Section>
 
         <Section title="Your content">
